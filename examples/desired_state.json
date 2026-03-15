@@ -1,0 +1,29 @@
+{
+  "pods": [
+    {
+      "name": "web-server",
+      "image": "nginx:latest",
+      "imagePullPolicy": "IfNotPresent",
+      "restartPolicy": "Always"
+    },
+    {
+      "name": "redis-cache",
+      "image": "redis:7-alpine",
+      "imagePullPolicy": "IfNotPresent",
+      "restartPolicy": "Always"
+    },
+    {
+      "name": "batch-job",
+      "image": "alpine:latest",
+      "command": ["sh", "-c", "echo 'processing...' && sleep 30"],
+      "restartPolicy": "OnFailure",
+      "imagePullPolicy": "IfNotPresent"
+    },
+    {
+      "name": "hello",
+      "image": "hello-world:latest",
+      "imagePullPolicy": "IfNotPresent",
+      "restartPolicy": "OnFailure"
+    }
+  ]
+}
